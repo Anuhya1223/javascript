@@ -1,0 +1,39 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<h1>
+Student username and textAnalyzer</h1>
+</head>
+<body>
+</body>
+<Script>
+let names=prompt("enter yout name");
+document.write(names +"<br>");
+document.write("original Name: " +names + "<br>")
+document.write("uppercase: "+names.toUpperCase() + "<br>")
+document.write("Lowercase: "+names.toLowerCase() + "<br>")
+document.write("Character : "+names.length + "<br>")
+document.write("First character: "+names.slice(0,1) + "<br>" )
+
+document.write("last character: "+names[names.length-1] + "<br>" )
+let count=0;
+for( let char of names.toLowerCase()){
+if(char=="a"||char=="e"||char=="i"||char=="o"||char=="u")
+count++;
+}
+document.write("count is : " +count + "<br>");
+let reverse="";
+for(let i=names.length-1;i>=0;i--){
+reverse=reverse+names[i];
+ 
+}
+ document.write("reverse number is : " + reverse +"<br>")
+if(names.toLowerCase()==reverse.toLowerCase()){
+document.write("palinderome:  yes")
+}
+else{
+document.write("palinderome: No")
+}
+</Script>
+
+</html>
