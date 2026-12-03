@@ -1,0 +1,94 @@
+========html======
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Calculator</title>
+    <link rel="stylesheet" href="cal.css">
+</head>
+<body>
+
+    <h1>Smart Calculator</h1>
+
+    <input type="number" id="num1" placeholder="Enter first number">
+
+    <input type="number" id="num2" placeholder="Enter second number">
+
+    <br><br>
+
+    
+<button onclick="add()">Addition</button>
+<button onclick="subtract()">Subtraction</button>
+<button onclick="multiply()">Multiplication</button>
+<button onclick="divide()">Division</button>
+
+
+    <h2 id="result">Result will appear here</h2>
+
+    <script src="cal.js"></script>
+
+</body>
+</html>
+============css==========
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: lightblue;
+    padding-top: 50px;
+}
+
+h1 {
+    color: darkblue;
+}
+
+input {
+    padding: 12px;
+    margin: 10px;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 8px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: blue;
+}
+
+h2 {
+    color: darkgreen;
+}
+=====js======
+
+function add() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let result = a + b;
+    document.getElementById("result").innerHTML = result;
+}
+function subtract() {
+    let a=Number(document.getElementById("num1").value);
+    let b=Number(document.getElementById("num2").value);
+    let result=a-b;
+    document.getElementById("result").innerHTML=result;
+}
+function multiply() {
+    let a=Number(document.getElementById("num1").value);
+    let b=Number(document.getElementById("num2").value);
+    let result=a*b;
+    document.getElementById("result").innerHTML=result;
+}
+function divide() {
+    let a=Number(document.getElementById("num1").value);
+    let b=Number(document.getElementById("num2").value);
+    let result=a/b;
+    document.getElementById("result").innerHTML=result;
+}
