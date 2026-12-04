@@ -1,0 +1,103 @@
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Calculator</title>
+
+    <style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    text-align: center;
+    padding-top: 100px;
+}
+
+h1 {
+    color: #2c3e50;
+}
+
+input {
+    padding: 12px;
+    width: 220px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #217dbb;
+}
+
+h2 {
+    color: #27ae60;
+    margin-top: 25px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Age Calculator</h1>
+
+    <input type="date" id="birthDate">
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+
+function calculateAge() {
+
+    let dob = document.getElementById("birthDate").value;
+
+    if (dob === "") {
+        document.getElementById("result").innerHTML =
+            "Please select your date of birth";
+        return;
+    }
+
+    let parts = dob.split("-");
+
+    let birthYear = Number(parts[0]);
+    let birthMonth = Number(parts[1]) - 1;
+    let birthDay = Number(parts[2]);
+
+    let birthDate = new Date(birthYear, birthMonth, birthDay);
+    let today = new Date();
+
+    if (birthDate > new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+        document.getElementById("result").innerHTML =
+            "Please enter a valid date of birth";
+        return;
+    }
+
+    let age = today.getFullYear() - birthYear;
+
+    let month = today.getMonth() - birthMonth;
+
+    if (month < 0 || (month === 0 && today.getDate() < birthDay)) {
+        age--;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your age is " + age + " years";
+
+}
+
+    </script>
+
+</body>
+</html>
